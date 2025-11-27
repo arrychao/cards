@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行业案例</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap');
+        
+        body {
+            font-family: 'PingFang SC', 'Noto Sans SC', sans-serif;
+            background-color: #F5F5F5; /* Suggested background */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* 防止高度拉伸，使其跟随内容 */
+            min-height: 100vh;
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .main-container {
+            min-width: 1064px;
+            max-width: 1512px;
+            width: 100%;
+            background-color: white;
+            border-radius: 12px;
+            padding: 32px 32px 48px 32px;
+            box-sizing: border-box;
+        }
+
+        /* Grid Configuration */
+        .card-grid {
+            display: grid;
+            /* Magic formula: minmax(232px, 1fr) creates responsive columns 
+               that automatically switch between 4 and 5 based on available width 
+               while maintaining the gap. */
+            grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+            column-gap: 24px;
+            row-gap: 40px; /* Estimated from visual spacing */
+        }
+
+        /* Custom Scrollbar if needed */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Header -->
+        <h1 class="text-[17px] font-medium leading-[24px] text-black mb-[24px]">行业案例</h1>
+
+        <!-- Filter Tags -->
+        <div class="flex flex-wrap gap-y-[16px] gap-x-[24px] mb-[24px]">
+            
+            <!-- Active Tag (Unlimited) -->
+            <div class="flex items-center gap-[8px] cursor-pointer">
+                <div class="w-[16px] h-[16px] bg-[#0ab8a6] rounded-[4px] flex items-center justify-center">
+                    <!-- Checkmark Icon -->
+                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="text-[14px] leading-[20px] text-[rgba(0,0,0,0.9)]">不限</span>
+            </div>
+
+            <!-- Inactive Tags -->
+            <script>
+                const tags = [
+                    "图书", "食品饮料", "家庭清洁", "美妆", "运动户外", 
+                    "服饰内衣", "酒类", "珠宝首饰", "生鲜", "厨具", 
+                    "宠物生活", "个人护理", "家用电器", "教育"
+                ];
+                
+                tags.forEach(tag => {
+                    document.write(`
+                        <div class="flex items-center gap-[8px] cursor-pointer group">
+                            <div class="w-[16px] h-[16px] border border-[rgba(0,0,0,0.3)] rounded-[4px] box-border group-hover:border-[#0ab8a6] transition-colors"></div>
+                            <span class="text-[14px] leading-[20px] text-[rgba(0,0,0,0.9)] group-hover:text-[#0ab8a6] transition-colors">${tag}</span>
+                        </div>
+                    `);
+                });
+            </script>
+        </div>
+
+        <!-- Card Grid -->
+        <div class="card-grid" id="card-container">
+            <!-- Cards will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        // Data from Figma
+        const cards = [
+            {
+                title: "教育培训类目广告常见问题",
+                img: "https://www.figma.com/api/mcp/asset/9393f231-a3d0-4096-9adf-410369af8d99" // Image 7
+            },
+            {
+                title: "家具日用类目广告常见问题",
+                img: "https://www.figma.com/api/mcp/asset/df1f2327-56d3-4d26-ab46-7bdc5d6f25c0" // Image 9
+            },
+            {
+                title: "运动户外类目广告常见问题",
+                img: "https://www.figma.com/api/mcp/asset/544c6fe6-db8d-4862-be72-f67e976a58f5" // Image 10
+            },
+            {
+                title: "宠物生活类目广告常见问题",
+                img: "https://www.figma.com/api/mcp/asset/765afbc8-9cfb-4a76-ac62-bae676fdc9e0" // Image 11
+            },
+            {
+                title: "酒类类目广告常见问题",
+                img: "https://www.figma.com/api/mcp/asset/f8c640d8-a826-4dcf-a05e-b1de94de8ec0" // Image 12
+            },
+            {
+                title: "家庭清洁/纸品类目广告常见问题", // Fixed title truncation based on context
+                img: "https://www.figma.com/api/mcp/asset/083ab6a0-cb01-43a2-80f6-06646068b12b" // Image 13
+            },
+            {
+                title: "母婴类目广告常见问题",
+                img: "https://www.figma.com/api/mcp/asset/1f3c64a0-087b-427a-b9b7-7fbc275017a1" // Image 14
+            },
+            {
+                title: "家具建材类目广告常见问题",
+                img: "https://www.figma.com/api/mcp/asset/14af3d98-c535-4d59-848a-e27e063a1851" // Image 15
+            },
+            {
+                title: "文玩文创类目广告常见问题",
+                img: "https://www.figma.com/api/mcp/asset/0ae4e06d-b1f8-4312-b422-57af12dc0274" // Image 16
+            }
+        ];
+
+        const container = document.getElementById('card-container');
+
+        cards.forEach(card => {
+            const cardEl = document.createElement('div');
+            cardEl.className = "flex flex-col items-start gap-[16px]";
+            
+            cardEl.innerHTML = `
+                <div class="w-full relative aspect-[541/331] overflow-hidden rounded-[0px]"> <!-- Rounded based on design? Looks like 0 in code inspector -->
+                    <img src="${card.img}" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+                </div>
+                <p class="font-medium text-[17px] leading-[24px] text-[rgba(0,0,0,0.9)] w-full whitespace-pre-wrap">${card.title}</p>
+            `;
+            container.appendChild(cardEl);
+        });
+    </script>
+</body>
+</html>
